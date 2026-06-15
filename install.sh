@@ -7,7 +7,7 @@
 #
 # Options:
 #   -g, --global     Install to user home (default: project .claude/skills)
-#   -a, --agent      cursor | claude | codex | opencode | all (default: all)
+#   -a, --agent      cursor | claude | codex | opencode | openclaw | all (default: all)
 #   -y, --yes        Non-interactive
 #   --copy           Copy repo instead of shallow clone
 
@@ -67,7 +67,8 @@ case "$AGENT" in
   claude) targets=("claude") ;;
   codex) targets=("codex") ;;
   opencode) targets=("opencode") ;;
-  all) targets=("cursor" "claude" "codex" "opencode") ;;
+  openclaw) targets=("openclaw") ;;
+  all) targets=("cursor" "claude" "codex" "opencode" "openclaw") ;;
   *) echo "Unknown agent: $AGENT" >&2; exit 1 ;;
 esac
 
@@ -79,6 +80,7 @@ for t in "${targets[@]}"; do
         claude) install_one claude "$base_global/.claude/skills/$SKILL_NAME" ;;
         codex) install_one codex "$base_global/.codex/skills/$SKILL_NAME" ;;
         opencode) install_one opencode "$base_global/.opencode/skills/$SKILL_NAME" ;;
+        openclaw) install_one openclaw "$base_global/.openclaw/skills/$SKILL_NAME" ;;
       esac
       ;;
     project)
@@ -87,6 +89,7 @@ for t in "${targets[@]}"; do
         claude) install_one claude "$base_project/.claude/skills/$SKILL_NAME" ;;
         codex) install_one codex "$base_project/.codex/skills/$SKILL_NAME" ;;
         opencode) install_one opencode "$base_project/.opencode/skills/$SKILL_NAME" ;;
+        openclaw) install_one openclaw "$base_project/skills/$SKILL_NAME" ;;
       esac
       ;;
   esac

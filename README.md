@@ -2,16 +2,47 @@
 
 Agent Skill：从微信视频号分享链接下载 MP4 视频。
 
-遵循 [Agent Skills 规范](https://agentskills.io/specification)，可用于 **Cursor**、**Claude Code**、**Codex**、**OpenCode**、**GitHub Copilot** 等支持 skills 的 AI 工具。
+遵循 [Agent Skills 规范](https://agentskills.io/specification)，可用于 **OpenClaw**、**Cursor**、**Claude Code**、**Codex**、**OpenCode**、**GitHub Copilot** 等支持 skills 的 AI 工具。
 
-## 一键安装（推荐给其他人）
+仓库地址：https://github.com/kakacn/weixin-channels-download
 
-把下面链接发给对方即可安装：
+## 安装
 
-### 方式 A：`npx skills`（最省事，支持 60+ Agent）
+### OpenClaw（推荐）
 
 ```bash
-# 全局安装到 Cursor / Claude Code 等
+# 当前工作区
+openclaw skills install git:kakacn/weixin-channels-download@main
+
+# 全局（所有 agent 可用）
+openclaw skills install git:kakacn/weixin-channels-download@main --global
+```
+
+验证：
+
+```bash
+openclaw skills list
+```
+
+手动安装：
+
+```bash
+git clone https://github.com/kakacn/weixin-channels-download.git ~/.openclaw/skills/weixin-channels-download
+chmod +x ~/.openclaw/skills/weixin-channels-download/scripts/download.sh
+```
+
+安装后**新开一个会话**，对 OpenClaw 说：
+
+```
+帮我下载这个视频号视频 https://weixin.qq.com/sph/XXXX
+```
+
+> OpenClaw 依赖：`curl`、`jq`、`file` 需在 PATH 中。沙箱模式下容器内也需安装这些工具。
+
+### Cursor / Claude Code / Codex（`npx skills`）
+
+```bash
+# 全局安装
 npx skills add kakacn/weixin-channels-download -g -y
 
 # 只装到 Cursor
@@ -21,23 +52,31 @@ npx skills add kakacn/weixin-channels-download -g -a cursor -y
 npx skills add kakacn/weixin-channels-download -g -a claude-code -y
 ```
 
-也支持完整 URL：
+完整 URL：
 
 ```bash
 npx skills add https://github.com/kakacn/weixin-channels-download -g -y
 ```
 
-### 方式 B：`gh skill`（GitHub CLI）
+### GitHub CLI
 
 ```bash
 gh skill install kakacn/weixin-channels-download weixin-channels-download --agent cursor --scope user
 gh skill install kakacn/weixin-channels-download weixin-channels-download --agent claude-code --scope user
 ```
 
-### 方式 C：curl 一键脚本
+### curl 一键脚本
+
+全部 agent（含 OpenClaw）：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/kakacn/weixin-channels-download/main/install.sh | bash -s -- --global --agent all -y
+```
+
+仅 OpenClaw：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/kakacn/weixin-channels-download/main/install.sh | bash -s -- --global --agent openclaw -y
 ```
 
 仅 Cursor：
@@ -46,28 +85,19 @@ curl -fsSL https://raw.githubusercontent.com/kakacn/weixin-channels-download/mai
 curl -fsSL https://raw.githubusercontent.com/kakacn/weixin-channels-download/main/install.sh | bash -s -- --global --agent cursor -y
 ```
 
-### 方式 D：手动 clone
+### 手动 clone（通用）
+
+| 工具 | 安装路径 |
+|------|----------|
+| OpenClaw | `~/.openclaw/skills/weixin-channels-download` |
+| Cursor | `~/.cursor/skills/weixin-channels-download` |
+| Claude Code | `~/.claude/skills/weixin-channels-download` |
+| Codex | `~/.codex/skills/weixin-channels-download` |
 
 ```bash
-git clone https://github.com/kakacn/weixin-channels-download.git ~/.cursor/skills/weixin-channels-download
-chmod +x ~/.cursor/skills/weixin-channels-download/scripts/download.sh
+git clone https://github.com/kakacn/weixin-channels-download.git ~/.openclaw/skills/weixin-channels-download
+chmod +x ~/.openclaw/skills/weixin-channels-download/scripts/download.sh
 ```
-
-Claude Code 路径改为 `~/.claude/skills/weixin-channels-download`。
-
-## 发布到 GitHub（仓库维护者）
-
-本目录即为**独立仓库**内容，可直接推送：
-
-```bash
-cd weixin-channels-download
-git init
-git add .
-git commit -m "feat: publish weixin-channels-download agent skill"
-gh repo create weixin-channels-download --public --source=. --push
-```
-
-推送后，README 中的安装链接即可直接使用。
 
 ## 使用
 
@@ -103,6 +133,7 @@ weixin-channels-download/
 
 ## 依赖与限制
 
+- 需要 `curl`、`jq`、`file`
 - 需要网络访问微信 CDN 与解析 API
 - 视频直链有时效，解析后需尽快下载
 - `yt-dlp` 不支持此类链接

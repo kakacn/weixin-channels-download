@@ -8,10 +8,10 @@
 https://weixin.qq.com/sph/AroiLZVUTS
 ```
 
-**命令**（在 skill 根目录）
+**命令**（OpenClaw 中 `{baseDir}` 会自动替换为 skill 目录）
 
 ```bash
-bash scripts/download.sh "https://weixin.qq.com/sph/AroiLZVUTS" downloads
+bash {baseDir}/scripts/download.sh "https://weixin.qq.com/sph/AroiLZVUTS" downloads
 ```
 
 **期望输出**
@@ -34,5 +34,5 @@ Codec: h264
 ## 示例 3：用户指定输出目录
 
 ```bash
-bash scripts/download.sh "https://weixin.qq.com/sph/XXXX" "/Users/me/Videos"
+bash {baseDir}/scripts/download.sh "https://weixin.qq.com/sph/XXXX" "/Users/me/Videos"
 ```

@@ -7,6 +7,9 @@ description: >-
   asks to download, save, or fetch a 视频号/微信视频号/Channels video, or
   shares a weixin.qq.com/sph URL.
 license: MIT
+homepage: https://github.com/kakacn/weixin-channels-download
+metadata:
+  {"openclaw":{"requires":{"bins":["curl","jq","file"]},"emoji":"📹","homepage":"https://github.com/kakacn/weixin-channels-download"}}
 ---
 
 # 微信视频号视频下载
@@ -14,26 +17,27 @@ license: MIT
 ## Quick Start
 
 1. 确认用户给出分享链接（`https://weixin.qq.com/sph/...`）
-2. **优先执行** skill 目录下的 `scripts/download.sh`
+2. **优先执行** `{baseDir}/scripts/download.sh`
 3. 校验输出为 MP4 且体积合理
 4. 向用户汇报路径、大小、作者与描述摘要
 
 ```bash
-bash scripts/download.sh "SHARE_URL" [OUTPUT_DIR]
+bash {baseDir}/scripts/download.sh "SHARE_URL" [OUTPUT_DIR]
 ```
 
-在 skill 根目录执行；或在任意目录传入脚本的绝对路径。默认输出到 `downloads/`。
+`{baseDir}` 为 skill 安装目录（OpenClaw 会自动替换）。默认输出到 `downloads/`。
 
 ## 前置依赖
 
-- `curl`、`jq`、`file`（macOS 通常已自带）
+- `curl`、`jq`、`file`（macOS 通常已自带；Linux 缺 `jq` 时 `brew install jq` 或 `apt install jq`）
 - 网络可访问 `sph.litao.workers.dev` 与 `finder.video.qq.com`
+- 若 agent 在沙箱容器内运行，容器中也需有 `curl` 和 `jq`
 
 ## 任务清单
 
 ```
 - [ ] 1. 拿到分享链接
-- [ ] 2. 运行 scripts/download.sh
+- [ ] 2. 运行 {baseDir}/scripts/download.sh
 - [ ] 3. 确认 file 输出含 "MP4" 且体积 > 100KB
 - [ ] 4. 向用户汇报结果
 ```
